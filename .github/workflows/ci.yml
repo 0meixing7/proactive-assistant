@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  offline-checks:
+    name: Offline checks (no API key needed)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      # 仅用于导入期构造客户端；CI 全程不发起任何模型调用
+      DASHSCOPE_API_KEY: sk-ci-placeholder
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Memory layer deterministic tests
+        run: |
+          mkdir -p data
+          python eval/test_facts.py
+
+      - name: Eval dataset structure check
+        run: python eval/run.py --dry-run
