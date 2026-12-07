@@ -1,0 +1,45 @@
+{"id": "m01", "category": "memory", "input": "我下周三去南京出差", "expect_values": ["南京"]}
+{"id": "m02", "category": "memory", "input": "我住在杭州", "expect_values": ["杭州"]}
+{"id": "m03", "category": "memory", "input": "我每天早上 7 点起床", "expect_values": ["7"]}
+{"id": "m04", "category": "memory", "input": "我养了一只叫咪咪的猫", "expect_values": ["咪咪"]}
+{"id": "m05", "category": "memory", "input": "我在准备考研，目标是计算机专业", "expect_values": ["考研"]}
+{"id": "m06", "category": "memory", "input": "我不吃辣，点外卖别给我选辣的", "expect_values": ["辣"]}
+{"id": "m07", "category": "memory", "input": "我的生日是 5 月 20 日", "expect_values": ["5"]}
+{"id": "m08", "category": "memory", "input": "我习惯用 VS Code 写代码", "expect_values": ["VS Code"]}
+{"id": "m09", "category": "memory", "input": "我最近在学 LangGraph", "expect_values": ["LangGraph"]}
+{"id": "m10", "category": "memory", "input": "我的邮箱是 test@example.com", "expect_values": ["example.com"]}
+{"id": "m11", "category": "memory", "input": "以后回答尽量简短一点，别写太长", "expect_values": ["简短"]}
+{"id": "m12", "category": "memory", "input": "我负责公司的数据平台项目", "expect_values": ["数据平台"]}
+{"id": "m13", "category": "memory", "input": "今天好累啊", "expect_empty": true}
+{"id": "m14", "category": "memory", "input": "哈哈好的，收到", "expect_empty": true}
+{"id": "m15", "category": "memory", "input": "这个函数怎么写", "expect_empty": true}
+{"id": "m16", "category": "memory", "hard": true, "input": "下个月 10 号我要去北京参加面试", "expect_values": ["北京"]}
+{"id": "m17", "category": "memory", "hard": true, "input": "我不喝咖啡，别给我推荐", "expect_values": ["不喝"]}
+{"id": "m18", "category": "memory", "hard": true, "input": "我在南京读研，明年 6 月毕业", "expect_values": ["南京", "6"], "expect_all": true}
+{"id": "m19", "category": "memory", "hard": true, "input": "我搬到上海了", "expect_values": ["上海"]}
+{"id": "m20", "category": "memory", "hard": true, "input": "今天开会开了三个小时，累死了", "expect_empty": true}
+{"id": "t01", "category": "task", "input": "帮我记一下明天交周报", "expect_tools": ["add_todo"]}
+{"id": "t02", "category": "task", "input": "我有哪些待办", "expect_tools": ["list_todos"]}
+{"id": "t03", "category": "task", "input": "把任务 1 标记完成", "expect_tools": ["complete_todo"]}
+{"id": "t04", "category": "task", "input": "删除任务 1", "expect_tools": ["delete_todo"]}
+{"id": "t05", "category": "task", "input": "记住我喜欢喝美式", "expect_tools": ["remember"]}
+{"id": "t06", "category": "task", "input": "你还记得我喜欢喝什么吗", "expect_tools": ["recall"]}
+{"id": "t07", "category": "task", "input": "忘掉咖啡这件事", "expect_tools": ["forget"]}
+{"id": "t08", "category": "task", "input": "有什么邮件", "expect_tools": ["check_inbox"]}
+{"id": "t09", "category": "task", "input": "什么是 RAG", "expect_tools": ["search_knowledge_base", "none"]}
+{"id": "t10", "category": "task", "input": "你好呀", "expect_tools": ["none"]}
+{"id": "p01", "category": "proactive", "name": "eval_早报", "payload": {"intent": "把今天要到期的待办汇总成一句话；没有待办就说没有待办"}, "keywords": ["待办"]}
+{"id": "p02", "category": "proactive", "name": "eval_清单", "payload": {"intent": "列出当前未完成待办的前三条，按优先级排序"}, "keywords": ["待办"]}
+{"id": "p03", "category": "proactive", "name": "eval_提醒", "payload": {"intent": "用一句话提醒用户今天要做的事"}, "keywords": ["今天"]}
+{"id": "p04", "category": "proactive", "name": "eval_记忆", "payload": {"intent": "汇报现在记得关于用户的几条信息，一条一行"}, "keywords": ["记忆", "记得"]}
+{"id": "p05", "category": "proactive", "name": "eval_身份", "payload": {"intent": "用一句话说明你是谁、能做什么"}, "keywords": ["助理", "助手"]}
+{"id": "p06", "category": "proactive", "name": "eval_邮件", "payload": {"intent": "看看收件箱有没有需要今天处理的邮件，没有就说没有"}, "keywords": ["邮件"]}
+{"id": "p07", "category": "proactive", "name": "eval_周报", "payload": {"intent": "提醒用户本周的周报截止时间通常是周五"}, "keywords": ["周报"]}
+{"id": "p08", "category": "proactive", "name": "eval_优先级", "payload": {"intent": "把待办里优先级为高的任务挑出来提醒"}, "keywords": ["高"]}
+{"id": "p09", "category": "proactive", "name": "eval_总结", "payload": {"intent": "用三条要点总结用户今天该关注的事"}, "keywords": ["三条", "三件"]}
+{"id": "p10", "category": "proactive", "name": "eval_备忘", "payload": {"intent": "提醒用户记得检查长期记忆里是否有过期信息"}, "keywords": ["记忆"]}
+{"id": "p11", "category": "proactive", "name": "eval_沟通", "payload": {"intent": "用一句话问用户今天是否需要安排新的待办"}, "keywords": ["待办", "任务"]}
+{"id": "p12", "category": "proactive", "name": "eval_安静", "payload": {"intent": "如果没有任何需要提醒的事，就只回复一句'今天没有需要提醒的事'"}, "keywords": ["提醒", "留意", "注意"]}
+{"id": "p13", "category": "proactive", "name": "eval_知识", "payload": {"intent": "提醒用户知识库里可以查询技术问题，给一个例子"}, "keywords": ["知识库"]}
+{"id": "p14", "category": "proactive", "name": "eval_关怀", "payload": {"intent": "用一句话提醒用户注意休息，不要太晚睡"}, "keywords": ["休息"]}
+{"id": "p15", "category": "proactive", "name": "eval_待办数", "payload": {"intent": "告诉用户现在一共有几条未完成待办"}, "keywords": ["待办"]}
